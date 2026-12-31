@@ -1,5 +1,5 @@
-const CACHE_NAME = 'noon-meal-75-v1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'noon-meal-75-v23';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.png', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

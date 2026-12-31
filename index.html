@@ -6,7 +6,7 @@
   <title>சத்துணவுத் திட்டம் - ஒரிச்சேரிப்புதூர் (மைய எண்: 75)</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1e3a8a">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon.png" type="image/png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -34,7 +34,7 @@
       background: #fde047; color: #1e3a8a; border: none; padding: 7px 10px;
       border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    main { max-width: 720px; margin: 0 auto; padding: 10px; overflow-x: hidden; }
+    main { max-width: 780px; margin: 0 auto; padding: 10px; overflow-x: hidden; }
     .tab-page { display: none; }
     .tab-page.active { display: block; }
     .card {
@@ -84,6 +84,10 @@
     .btn-primary {
       width: 100%; padding: 12px; border: none; border-radius: 10px;
       background: #1d4ed8; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .btn-audit {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: #7c3aed; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .btn-secondary {
       width: 100%; padding: 10px; border: 1px solid #1d4ed8; border-radius: 10px;
@@ -137,26 +141,82 @@
     }
     /* Printable A4 Forms */
     .print-sheet {
-      background: #fff; border: 1px solid #94a3b8; padding: 14px; margin-bottom: 12px;
-      font-size: 11px; color: #000;
+      background: #fff; border: 1px solid #94a3b8; padding: 12px; margin-bottom: 12px;
+      font-size: 10px; color: #000; overflow-x: auto;
     }
     .print-sheet table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-    .print-sheet th, .print-sheet td { border: 1px solid #000; padding: 3px 5px; text-align: center; font-size: 10px; }
+    .print-sheet th, .print-sheet td { border: 1px solid #000; padding: 3px 4px; text-align: center; font-size: 9.5px; }
     .print-sheet th { background: #f1f5f9; font-weight: 700; }
     .text-left { text-align: left !important; }
     .text-right { text-align: right !important; }
     .center-box { display: inline-block; border: 2px solid #000; padding: 2px 10px; font-weight: 800; font-size: 13px; }
+    .audit-header { text-align: center; font-weight: 800; font-size: 12px; margin-bottom: 4px; }
+    .audit-meta { display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 4px; }
+    .audit-sign { text-align: right; margin-top: 22px; font-size: 10px; font-weight: 700; }
     @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      @page a4-port { size: A4 portrait; margin: 8mm; }
+      @page legal-land { size: legal landscape; margin: 6mm; }
       header, .bottom-nav, .no-print, .toast { display: none !important; }
-      body { background: #fff !important; padding: 0 !important; }
-      main { max-width: 100% !important; padding: 0 !important; }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
       .tab-page { display: none !important; }
       #tab-report { display: block !important; }
-      .print-sheet { border: none !important; margin: 0 !important; padding: 6mm !important; page-break-after: always; }
-      .print-only-f1 #print-form2 { display: none !important; }
-      .print-only-f2 #print-form1 { display: none !important; }
+      .print-sheet {
+        border: none !important; margin: 0 !important; padding: 2mm !important;
+        page-break-after: always; break-after: page; overflow: visible !important;
+        width: 100% !important; box-sizing: border-box !important;
+      }
+      .print-sheet:last-child { page-break-after: auto; break-after: auto; }
+      body.print-only-mdcf #print-form1,
+      body.print-only-mdcf #print-form2,
+      body.print-only-mdcf .audit-sheet { display: none !important; }
+      body:not(.print-only-mdcf) .mdcf-sheet { display: none !important; }
+      .mdcf-sheet {
+        page: a4-port;
+        font-family: Arial, "Noto Sans Tamil", sans-serif !important;
+        font-size: 11px !important;
+        color: #000 !important;
+        min-height: 274mm;
+        display: flex; flex-direction: column; justify-content: space-between;
+        padding: 4mm 6mm !important;
+      }
+      .mdcf-sheet table { width: 100% !important; border-collapse: collapse; margin-top: 4px; margin-bottom: 8px; }
+      .mdcf-sheet th, .mdcf-sheet td { border: 1px solid #000 !important; padding: 5px 6px !important; font-size: 10.5px !important; text-align: left; }
+      .mdcf-sheet th { background: #f1f5f9 !important; font-weight: 700; }
+      .mdcf-sheet td.c, .mdcf-sheet th.c { text-align: center !important; }
+      .mdcf-sheet td.r, .mdcf-sheet th.r { text-align: right !important; }
+      .mdcf-sec-title { font-weight: 800; font-size: 11.5px; margin-top: 8px; margin-bottom: 2px; }
+      #print-form1, #print-form2 {
+        page: a4-port;
+        font-size: 10.5px !important;
+        min-height: 272mm;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      #print-form1 table, #print-form2 table { width: 100% !important; border-collapse: collapse; }
+      #print-form1 th, #print-form1 td { padding: 4px 5px !important; font-size: 10px !important; }
+      #print-form2 th, #print-form2 td { padding: 5.5px 6px !important; font-size: 10.5px !important; }
+      .audit-sheet {
+        page: legal-land;
+        font-size: 10px !important;
+        min-height: 196mm;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .audit-sheet table { width: 100% !important; table-layout: fixed; word-wrap: break-word; }
+      .audit-sheet th, .audit-sheet td { padding: 4.5px 3px !important; font-size: 9.5px !important; }
+      .audit-header { font-size: 14px !important; margin-bottom: 6px !important; }
+      .audit-meta { font-size: 10.5px !important; margin-bottom: 6px !important; }
+      /* Print mode filters */
+      body.print-only-f1 #print-form2,
+      body.print-only-f1 .audit-sheet { display: none !important; }
+      body.print-only-f2 #print-form1,
+      body.print-only-f2 .audit-sheet { display: none !important; }
+      body.print-only-both .audit-sheet { display: none !important; }
+      body.print-only-audit #print-form1,
+      body.print-only-audit #print-form2 { display: none !important; }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 
@@ -169,7 +229,7 @@
   </div>
   <div class="hdr-controls">
     <input type="month" id="monthPicker" onchange="switchMonth(this.value)">
-    <button class="btn-carry" onclick="carryForward()" title="முந்தைய மாத இறுதி இருப்பைக் கொண்டுவா">⇄ இருப்பு</button>
+    <button class="btn-carry" onclick="carryForward()" title="முந்தைய மாத ரொக்கம், வங்கி, முட்டை & பொருள் இறுதி இருப்பை ஒரே கிளிக்கில் கொண்டுவா">⇄ முந்தைய இருப்பு</button>
   </div>
 </header>
 
@@ -212,7 +272,7 @@
       <div class="card-title">விரைவு வழிகள்</div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <button class="btn-secondary" onclick="showTab('entry')">📝 தினசரி பதிவு</button>
-        <button class="btn-secondary" onclick="showTab('report')">📄 PDF அறிக்கை</button>
+        <button class="btn-secondary" onclick="showTab('report')">📄 PDF & தணிக்கை</button>
       </div>
     </div>
   </section>
@@ -255,25 +315,36 @@
       </div>
 
       <button class="btn-primary" onclick="saveCurrentDay(true)">✅ சேமி & அடுத்த நாள் →</button>
+      <div style="font-size:11px;color:#475569;margin-top:8px;text-align:center;">
+        இங்கு சேமிக்கும் தினசரி மாணவர் எண்ணிக்கை <b>2026-27 தணிக்கை அறிக்கையிலும்</b> தானாகவே புதுப்பிக்கப்படும்.
+      </div>
     </div>
   </section>
 
   <!-- 3. STOCK -->
   <section id="tab-stock" class="tab-page">
     <div class="card">
-      <div class="card-title">📅 பாசி பருப்பு & கொண்டைக்கடலை தேதி பதிவு</div>
-      <div style="display:flex; gap:6px; margin-bottom:8px;">
-        <input type="date" id="pulseDateInp" style="flex:1;">
-        <select id="pulseTypeInp" style="width:120px;">
-          <option value="pasi">பாசி பருப்பு</option>
-          <option value="kondai">கொ.கடலை</option>
-        </select>
-        <button class="btn-carry" style="background:#1d4ed8;color:#fff;" onclick="addPulseDate()">+ சேர்</button>
+      <div class="card-title">🥚 முட்டை வரவு – செலவு பதிவு (இந்த மாதம்)</div>
+      <div class="inp-grid">
+        <div>
+          <label class="fld">ஆரம்ப இருப்பு (முட்டை)</label>
+          <input type="number" id="inpEggOpen" inputmode="numeric" placeholder="0" onchange="saveEgg()">
+        </div>
+        <div>
+          <label class="fld">வரவு (முட்டை)</label>
+          <input type="number" id="inpEggRec" inputmode="numeric" placeholder="0" onchange="saveEgg()">
+        </div>
       </div>
-      <div style="font-size:11px;font-weight:700;color:#166534;">🟢 பாசி பருப்பு நாட்கள்:</div>
-      <div class="chip-wrap" id="pasiChips"></div>
-      <div style="font-size:11px;font-weight:700;color:#92400e;margin-top:8px;">🟤 கொண்டைக்கடலை நாட்கள்:</div>
-      <div class="chip-wrap" id="kondaiChips"></div>
+      <div class="inp-grid">
+        <div>
+          <label class="fld">செலவு / வழங்கியது</label>
+          <input type="number" id="inpEggUse" inputmode="numeric" placeholder="0" onchange="saveEgg()">
+        </div>
+        <div>
+          <label class="fld">இறுதி இருப்பு (தானாக)</label>
+          <div id="eggCloseDisp" style="padding:9px 10px;border-radius:8px;background:#f1f5f9;font-weight:800;font-size:15px;color:#1e3a8a;">0</div>
+        </div>
+      </div>
     </div>
 
     <div id="stockCardsContainer"></div>
@@ -337,15 +408,16 @@
     </div>
   </section>
 
-  <!-- 5. REPORT & PDF -->
+  <!-- 5. REPORT, AUDIT & PDF -->
   <section id="tab-report" class="tab-page">
     <div class="card no-print">
       <div class="card-title">PDF / CSV பதிவிறக்கம்</div>
       <div style="display:grid; gap:8px;">
-        <button class="btn-primary" onclick="printForm('f1')">📄 படிவம் 1 PDF (ரொக்கப் புத்தகம்)</button>
-        <button class="btn-primary" style="background:#0f766e;" onclick="printForm('f2')">📄 படிவம் 2 PDF (மாணவர் எண்ணிக்கை)</button>
-        <button class="btn-secondary" onclick="printForm('both')">🖨️ இரண்டும் சேர்த்து PDF (2 பக்கம்)</button>
-        <button class="btn-secondary" onclick="exportCSV()">📥 CSV பதிவிறக்கம் (Excel)</button>
+        <button class="btn-primary" onclick="printForm('both')">🖨️ படிவம் 1 & 2 PDF (A4 - 2 பக்கம்)</button>
+        <button class="btn-audit" onclick="printForm('audit')">📊 தணிக்கை அறிக்கை 2026-27 PDF (Legal)</button>
+        <button class="btn-primary" style="background:#b45309;" onclick="printForm('mdcf')">📋 PM POSHAN (MDCF) PDF (A4 - 2 பக்கம்)</button>
+        <button class="btn-primary" style="background:#15803d;" onclick="exportAuditExcel()">📊 தணிக்கை அறிக்கை Excel (.xlsx) பதிவிறக்கம்</button>
+        <button class="btn-secondary" onclick="exportCSV()">📥 CSV பதிவிறக்கம் (மாதாந்திரம்)</button>
       </div>
     </div>
 
@@ -389,6 +461,273 @@
       </table>
       <div id="f2Note" style="font-size:10px;margin-top:6px;"></div>
     </div>
+
+    <!-- AUDIT REPORT 2026-27 (Sheets 1-7) -->
+    <div id="audit-s1" class="print-sheet audit-sheet">
+      <div class="audit-header">ஊராட்சி ஒன்றியம் 2026 - 27 பள்ளி சத்துணவு தணிக்கை (பக்கம் 1)</div>
+      <div class="audit-meta">
+        <div><b>மையம்:</b> ஊராட்சி ஒன்றிய நடுநிலைப்பள்ளி, ஒரிச்சேரிப்புதூர்.</div>
+        <div><b>மைய எண்:</b> 75 | <b>அமைப்பாளர்:</b> M. வனிதா</div>
+      </div>
+      <div style="text-align:center;font-weight:700;font-size:10.5px;margin:4px 0;">சத்துணவுத் திட்டம் - சத்துணவு வழங்கப்பட்ட மாணவர்கள் விவரம் (தினசரிப் பதிவிலிருந்து தானாக இணைக்கப்பட்டது)</div>
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">மாதம்</th>
+            <th colspan="4">உணவு நாட்கள்</th>
+            <th colspan="2">பருப்பு உணவுகள்</th>
+            <th colspan="2">பருப்பு அல்லாத</th>
+            <th colspan="2">பொங்கல்</th>
+            <th rowspan="2">மொத்தம்</th>
+          </tr>
+          <tr>
+            <th>பருப்பு</th><th>அல்லாத</th><th>பொங்.</th><th>மொ.</th>
+            <th>1-5</th><th>6-8</th>
+            <th>1-5</th><th>6-8</th>
+            <th>1-5</th><th>6-8</th>
+          </tr>
+        </thead>
+        <tbody id="auditS1Body"></tbody>
+      </table>
+      <div class="audit-sign">அமைப்பாளர் கையொப்பம்</div>
+    </div>
+
+    <div id="audit-s2" class="print-sheet audit-sheet">
+      <div class="audit-header">ஊராட்சி ஒன்றியம் 2026 - 27 பள்ளி சத்துணவு தணிக்கை (பக்கம் 2)</div>
+      <div class="audit-meta">
+        <div><b>மையம்:</b> ஊராட்சி ஒன்றிய நடுநிலைப்பள்ளி, ஒரிச்சேரிப்புதூர்.</div>
+        <div><b>மைய எண்:</b> 75 | <b>அமைப்பாளர்:</b> M. வனிதா</div>
+      </div>
+      <div style="text-align:center;font-weight:700;font-size:10.5px;margin:4px 0;">கொ.கடலை / பா.பயிறு / முட்டை விவரம்</div>
+      <table>
+        <thead>
+          <tr>
+            <th>மாதம்</th><th>கொ.கடலை நாள்</th><th>கொ.கடலை உணவு</th>
+            <th>பா.பயிறு நாள்</th><th>பா.பயிறு உணவு</th>
+            <th>முட்டை ஆ.இ</th><th>முட்டை வரவு</th><th>முட்டை செலவு</th><th>முட்டை இ.இ</th>
+          </tr>
+        </thead>
+        <tbody id="auditS2Body"></tbody>
+      </table>
+      <div class="audit-sign">அமைப்பாளர் கையொப்பம்</div>
+    </div>
+
+    <div id="audit-s3" class="print-sheet audit-sheet">
+      <div class="audit-header">ஊராட்சி ஒன்றியம் 2026 - 27 பள்ளி சத்துணவு தணிக்கை (பக்கம் 3 & 4)</div>
+      <div class="audit-meta">
+        <div><b>மையம்:</b> ஊராட்சி ஒன்றிய நடுநிலைப்பள்ளி, ஒரிச்சேரிப்புதூர்.</div>
+        <div><b>மைய எண்:</b> 75 | <b>அமைப்பாளர்:</b> M. வனிதா</div>
+      </div>
+      <div style="text-align:center;font-weight:700;font-size:10.5px;margin:4px 0;">உணவுப் பொருட்கள் வரவு செலவு விவரம் (கி.கி)</div>
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">மாதம்</th>
+            <th colspan="2">அரிசி</th><th colspan="2">பருப்பு</th><th colspan="2">எண்ணெய்</th>
+            <th colspan="2">உப்பு</th><th colspan="2">கொ.கடலை</th><th colspan="2">பா.பயிறு</th>
+          </tr>
+          <tr>
+            <th>வரவு</th><th>செலவு</th><th>வரவு</th><th>செலவு</th><th>வரவு</th><th>செலவு</th>
+            <th>வரவு</th><th>செலவு</th><th>வரவு</th><th>செலவு</th><th>வரவு</th><th>செலவு</th>
+          </tr>
+        </thead>
+        <tbody id="auditS3Body"></tbody>
+      </table>
+      <div style="text-align:center;font-weight:700;font-size:10.5px;margin:10px 0 4px;">உணவுப் பொருட்கள் வரவு செலவு சுருக்கம்</div>
+      <table>
+        <thead>
+          <tr>
+            <th>விவரம்</th><th>அரிசி</th><th>பருப்பு</th><th>எண்ணெய்</th><th>உப்பு</th><th>கொ.கடலை</th><th>பா.பயிறு</th><th>முட்டை</th>
+          </tr>
+        </thead>
+        <tbody id="auditS4Body"></tbody>
+      </table>
+      <div class="audit-sign">அமைப்பாளர் கையொப்பம்</div>
+    </div>
+
+    <div id="audit-s6" class="print-sheet audit-sheet">
+      <div class="audit-header">ஊராட்சி ஒன்றியம் 2026 - 27 பள்ளி சத்துணவு தணிக்கை (பக்கம் 6 & 7)</div>
+      <div class="audit-meta">
+        <div><b>மையம்:</b> ஊராட்சி ஒன்றிய நடுநிலைப்பள்ளி, ஒரிச்சேரிப்புதூர்.</div>
+        <div><b>மைய எண்:</b> 75 | <b>அமைப்பாளர்:</b> M. வனிதா</div>
+      </div>
+      <div style="text-align:center;font-weight:700;font-size:10.5px;margin:4px 0;">உணவுத் தயாரிப்பு செலவு விவரம் (ரூ. பை)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>மாதம்</th><th>உணவு மானியம்</th><th>கடன் வரவு</th><th>மொத்த வரவு</th>
+            <th>பருப்பு செலவு</th><th>பருப்பு அல்லாத</th><th>பொங்கல்</th><th>சில்லறை</th><th>கடன் திருப்பம்</th><th>மொத்த செலவு</th>
+          </tr>
+        </thead>
+        <tbody id="auditS6Body"></tbody>
+      </table>
+      <div style="margin-top:10px;" id="auditS7Summary"></div>
+      <div class="audit-sign">அமைப்பாளர் கையொப்பம்</div>
+    </div>
+
+
+    <!-- PM POSHAN (MDCF) Page 1: Sections 1-4 -->
+    <div id="print-mdcf-p1" class="print-sheet mdcf-sheet">
+      <div>
+        <div style="text-align:center;font-weight:800;font-size:14px;">Pradhan Mantri Poshan Shakti Nirman (PM POSHAN)</div>
+        <div style="text-align:center;font-weight:700;font-size:12.5px;margin-bottom:6px;">School Monthly Data Capture Format (MDCF)</div>
+        <div style="font-size:9.5px;margin-bottom:6px;"><b>Instructions:</b> Keep following registers at the time of filling the form:- 1) Enrolment Register. 2) Account 3) Bank Account Pass book. 4) Cooking cost details etc.</div>
+
+        <div class="mdcf-sec-title">1. School Details</div>
+        <table>
+          <tr>
+            <td style="width:28%;"><b>Month-Year:</b><br><span id="mdcfMonth">-</span></td>
+            <td style="width:26%;"><b>UDISE Code:</b><br>33100201502</td>
+            <td style="width:46%;"><b>School Name:</b><br>PUMS ORICHERYPUTHUR (Center No: 75)</td>
+          </tr>
+          <tr>
+            <td colspan="3"><b>Type:</b> &nbsp; ☐ Government &nbsp;&nbsp; ☑ Local Body &nbsp;&nbsp; ☐ EGS/AIE Centers &nbsp;&nbsp; ☐ NCLP &nbsp;&nbsp; ☐ Madras / Maqtab</td>
+          </tr>
+          <tr>
+            <td colspan="3"><b>Category:</b> &nbsp; ☐ Primary &nbsp;&nbsp; ☐ Upper Primary &nbsp;&nbsp; ☑ Primary with Upper Primary</td>
+          </tr>
+          <tr>
+            <td><b>State / UT:</b> TAMIL NADU</td>
+            <td><b>District:</b> ERODE</td>
+            <td><b>Block / NP:</b> BHAVANI &nbsp; | &nbsp; <b>Village / Ward:</b> ORICHERYPUTHUR</td>
+          </tr>
+          <tr>
+            <td><b>Kitchen Type:</b> Normal</td>
+            <td><b>NGO / SHG:</b> —</td>
+            <td><b>Enrolment:</b> 203</td>
+          </tr>
+        </table>
+
+        <div class="mdcf-sec-title">2. Meals Availed Status</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:46%;">Description</th>
+              <th class="c" style="width:18%;">Bal Vatika</th>
+              <th class="c" style="width:18%;">Primary (1-5)</th>
+              <th class="c" style="width:18%;">Upper Primary (6-8)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Number of School days during month</td>
+              <td class="c">—</td><td class="c" id="mdcfSchDays1">0</td><td class="c" id="mdcfSchDays2">0</td>
+            </tr>
+            <tr>
+              <td>Actual number of days Mid Day Meal served</td>
+              <td class="c">—</td><td class="c" id="mdcfMealDays1">0</td><td class="c" id="mdcfMealDays2">0</td>
+            </tr>
+            <tr>
+              <td>Total Meals served during the month</td>
+              <td class="c">—</td><td class="c" id="mdcfMeals1">0</td><td class="c" id="mdcfMeals2">0</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mdcf-sec-title">3. Fund Details (in Rs.)</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36%;">Component</th>
+              <th class="r" style="width:16%;">Opening Balance</th>
+              <th class="r" style="width:16%;">Received during the Month</th>
+              <th class="r" style="width:16%;">Expenditure during the Month</th>
+              <th class="r" style="width:16%;">Closing Balance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Cooking Cost - Bal Vatika</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+            <tr><td>Cooking Cost - Primary</td><td class="r" id="mdcfFundPOpen">9,602.00</td><td class="r" id="mdcfFundPRec">0.00</td><td class="r" id="mdcfFundPExp">6,450.00</td><td class="r" id="mdcfFundPClose">3,152.00</td></tr>
+            <tr><td>Cooking Cost - Upper Primary</td><td class="r" id="mdcfFundUOpen">6,880.50</td><td class="r" id="mdcfFundURec">0.00</td><td class="r" id="mdcfFundUExp">4,836.00</td><td class="r" id="mdcfFundUClose">2,044.50</td></tr>
+            <tr><td>Cook Cum Helper</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+            <tr><td>School Expenses : MME Expenses</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+            <tr><td><b>Total</b></td><td class="r"><b id="mdcfFundTOpen">16,482.50</b></td><td class="r"><b id="mdcfFundTRec">0.00</b></td><td class="r"><b id="mdcfFundTExp">11,286.00</b></td><td class="r"><b id="mdcfFundTClose">5,196.50</b></td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:10px;margin-bottom:6px;">Whether the Sum of above Closing Balance matches with Bank Account Closing Balance: &nbsp; ☑ Yes &nbsp;&nbsp; ☐ No</div>
+
+        <div class="mdcf-sec-title">4. Cook Cum Helper Payment Details</div>
+        <table>
+          <thead>
+            <tr>
+              <th class="c" style="width:8%;">S.No.</th>
+              <th style="width:30%;">Cook Name</th>
+              <th class="c" style="width:12%;">Gender (M/F)</th>
+              <th class="c" style="width:16%;">Category (SC/ST/OBC/GEN)</th>
+              <th class="c" style="width:16%;">Payment Mode (Cash/Bank)</th>
+              <th class="r" style="width:18%;">Amount Received (Rs.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="c">1</td><td>M. VANITHA (Organizer)</td><td class="c">F</td><td class="c"><b>BC</b></td><td class="c"><b>SBI</b></td><td class="r">—</td></tr>
+            <tr><td class="c">2</td><td>THAMILARASI</td><td class="c">F</td><td class="c"><b>MBC</b></td><td class="c"><b>SBI</b></td><td class="r">—</td></tr>
+            <tr><td class="c">3</td><td>REVATHI</td><td class="c">F</td><td class="c"><b>BC</b></td><td class="c"><b>SBI</b></td><td class="r">—</td></tr>
+            <tr><td class="c">4</td><td>—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="r">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="text-align:right;font-size:10px;font-weight:700;margin-top:8px;">Page 1 of 2</div>
+    </div>
+
+    <!-- PM POSHAN (MDCF) Page 2: Sections 5-7 -->
+    <div id="print-mdcf-p2" class="print-sheet mdcf-sheet">
+      <div>
+        <div style="text-align:center;font-weight:800;font-size:13px;margin-bottom:8px;">PM POSHAN — School Monthly Data Capture Format (MDCF) — Page 2</div>
+        <div class="mdcf-sec-title">5. Food Grains Details (in KG.)</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">Category</th>
+              <th style="width:16%;">Food Item</th>
+              <th class="r" style="width:16%;">Opening Balance</th>
+              <th class="r" style="width:16%;">Received during the Month</th>
+              <th class="r" style="width:16%;">Consumption during the Month</th>
+              <th class="r" style="width:16%;">Closing Balance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="2">Bal Vatika</td><td>Wheat</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+            <tr><td>Rice</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+            <tr><td rowspan="2">Primary (1-5)</td><td>Wheat</td><td class="r">0.000</td><td class="r">0.000</td><td class="r">0.000</td><td class="r">0.000</td></tr>
+            <tr><td>Rice</td><td class="r" id="mdcfR1Open">0.000</td><td class="r" id="mdcfR1Rec">0.000</td><td class="r" id="mdcfR1Use">0.000</td><td class="r" id="mdcfR1Close">0.000</td></tr>
+            <tr><td rowspan="2">Upper Primary (6-8)</td><td>Wheat</td><td class="r">0.000</td><td class="r">0.000</td><td class="r">0.000</td><td class="r">0.000</td></tr>
+            <tr><td>Rice</td><td class="r" id="mdcfR2Open">0.000</td><td class="r" id="mdcfR2Rec">0.000</td><td class="r" id="mdcfR2Use">0.000</td><td class="r" id="mdcfR2Close">0.000</td></tr>
+          </tbody>
+        </table>
+
+        <div class="mdcf-sec-title">6. Children Health Status</div>
+        <table>
+          <tbody>
+            <tr><td style="width:80%;">No. of children from class 1 to 8 who had received 4 IFA tablets (Boys)</td><td class="c" style="width:20%;"></td></tr>
+            <tr><td>No. of children from class 1 to 8 who had received 4 IFA tablets (Girls)</td><td class="c"></td></tr>
+            <tr><td>No. of children screened by mobile health (RBSK) team</td><td class="c"></td></tr>
+            <tr><td>No. of children referred by mobile health (RBSK) team</td><td class="c"></td></tr>
+          </tbody>
+        </table>
+
+        <div class="mdcf-sec-title">7. School Inspection</div>
+        <table>
+          <tbody>
+            <tr><td style="width:65%;"><b>School Inspection done during the month</b></td><td class="c" style="width:35%;">☐ Yes &nbsp;&nbsp;&nbsp;&nbsp; ☐ No</td></tr>
+            <tr><td>By Members of Task Force</td><td class="c"></td></tr>
+            <tr><td>By District Officials</td><td class="c"></td></tr>
+            <tr><td>By Block/Taluka Level Officials</td><td class="c"></td></tr>
+            <tr><td>By SMC Members</td><td class="c"></td></tr>
+          </tbody>
+        </table>
+
+        <table style="margin-top:10px;">
+          <tbody>
+            <tr><td style="width:80%;"><b>Number of Untoward Incidents Occurred</b></td><td class="c" style="width:20%;">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:45px;font-size:10.5px;font-weight:700;">
+        <div>..........................................................<br>Signature of the SMC Chairperson / Gram Pradhan</div>
+        <div style="text-align:right;">..........................................................<br>Signature of Head Teacher</div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -403,32 +742,105 @@
 <div id="toast" class="toast"></div>
 
 <script>
-  const STORAGE_KEY = 'noon_meal_75_data_v3';
+  const STORAGE_KEY = 'noon_meal_75_data_v23';
   const TAMIL_MONTHS = ['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
 
+  const AUDIT_MONTHS = [
+    { key: '2026-04', label: 'Apr-26' },
+    { key: '2026-05', label: 'May-26' },
+    { key: '2026-06', label: 'Jun-26' },
+    { key: '2026-07', label: 'Jul-26' },
+    { key: '2026-08', label: 'Aug-26' },
+    { key: '2026-09', label: 'Sep-26' },
+    { key: '2026-10', label: 'Oct-26' },
+    { key: '2026-11', label: 'Nov-26' },
+    { key: '2026-12', label: 'Dec-26' },
+    { key: '2027-01', label: 'Jan-27' },
+    { key: '2027-02', label: 'Feb-27' },
+    { key: '2027-03', label: 'Mar-27' }
+  ];
+
+  // Baseline data from 2026-27 ஒரிச்சேரிப்புதூர்.xlsx
+  const AUDIT_BASE = {
+    openStock: { rice: 388.140, dal: 35.698, oil: 11.077, salt: 16.1857, kondai: 7.080, pasi: 5.880, egg: 400 },
+    openCash: 5180, openBank: 319,
+    months: {
+      '2026-04': { pDays:6, nDays:3, ponDays:0, p1:718, p2:456, n1:354, n2:234, pon1:0, pon2:0, kDays:0, kMeals:0, paDays:1, paMeals:195, eggOpen:400, eggRec:1425, eggUse:1825,
+        rec:{rice:0,dal:0,oil:0,salt:0,kondai:0,pasi:0}, use:{rice:176.2,dal:17.61,oil:5.286,salt:3.3478,kondai:0,pasi:3.9},
+        grant:23045, loanRec:2000, expPar:4134.70, expNon:2074.80, expPon:0, expCont:50, loanRepay:2000 },
+      '2026-05': { pDays:0, nDays:0, ponDays:0, p1:0, p2:0, n1:0, n2:0, pon1:0, pon2:0, kDays:0, kMeals:0, paDays:0, paMeals:0, eggOpen:0, eggRec:0, eggUse:0,
+        rec:{rice:550,dal:50,oil:14.56,salt:12,kondai:9,pasi:13}, use:{rice:0,dal:0,oil:0,salt:0,kondai:0,pasi:0},
+        grant:0, loanRec:0, expPar:0, expNon:0, expPon:0, expCont:0, loanRepay:0 },
+      '2026-06': { pDays:11, nDays:7, ponDays:0, p1:1118, p2:752, n1:722, n2:484, pon1:0, pon2:0, kDays:2, kMeals:359, paDays:2, paMeals:335, eggOpen:0, eggRec:3520, eggUse:3000,
+        rec:{rice:0,dal:0,oil:0,salt:0,kondai:0,pasi:0}, use:{rice:307.6,dal:28.05,oil:9.228,salt:5.8444,kondai:7.18,pasi:6.7},
+        grant:0, loanRec:0, expPar:6603.90, expNon:4258.30, expPon:0, expCont:50, loanRepay:0 },
+      '2026-07': { pDays:14, nDays:8, ponDays:1, p1:1481, p2:999, n1:954, n2:645, pon1:114, pon2:74, kDays:2, kMeals:357, paDays:2, paMeals:354, eggOpen:520, eggRec:4080, eggUse:3940,
+        rec:{rice:250,dal:22,oil:8.19,salt:0,kondai:4,pasi:5}, use:{rice:407.9,dal:38.14,oil:12.237,salt:7.7501,kondai:7.14,pasi:7.08},
+        grant:0, loanRec:4000, expPar:8759.30, expNon:5648.25, expPon:376, expCont:50, loanRepay:0 },
+      '2026-08': { pDays:13, nDays:7, ponDays:0, p1:1302, p2:894, n1:717, n2:493, pon1:0, pon2:0, kDays:2, kMeals:288, paDays:2, paMeals:342, eggOpen:660, eggRec:3190, eggUse:3305,
+        rec:{rice:500,dal:43,oil:13.65,salt:9,kondai:13,pasi:11}, use:{rice:340.6,dal:32.94,oil:10.218,salt:6.4714,kondai:5.76,pasi:6.84},
+        grant:0, loanRec:12000, expPar:7762.80, expNon:4277.60, expPon:0, expCont:50, loanRepay:0 },
+      '2026-09': { pDays:10, nDays:7, ponDays:1, p1:1049, p2:764, n1:755, n2:544, pon1:97, pon2:74, kDays:2, kMeals:356, paDays:2, paMeals:371, eggOpen:545, eggRec:3030, eggUse:2725,
+        rec:{rice:350,dal:32,oil:13.65,salt:4,kondai:4,pasi:4}, use:{rice:328.3,dal:28.05,oil:9.849,salt:6.2377,kondai:7.12,pasi:7.42},
+        grant:0, loanRec:12000, expPar:6427.05, expNon:5210.10, expPon:342, expCont:50, loanRepay:0 },
+      '2026-10': { pDays:10, nDays:8, ponDays:0, p1:1014, p2:711, n1:848, n2:573, pon1:0, pon2:0, kDays:2, kMeals:355, paDays:2, paMeals:360, eggOpen:850, eggRec:3090, eggUse:3065,
+        rec:{rice:250,dal:30,oil:10.92,salt:12,kondai:11,pasi:12}, use:{rice:314.6,dal:25.875,oil:9.438,salt:5.9774,kondai:7.10,pasi:7.20},
+        grant:0, loanRec:11000, expPar:11021.00, expNon:0, expPon:0, expCont:50, loanRepay:0 },
+      '2026-11': { pDays:14, nDays:7, ponDays:0, p1:1366, p2:952, n1:716, n2:513, pon1:0, pon2:0, kDays:2, kMeals:357, paDays:1, paMeals:178, eggOpen:875, eggRec:3325, eggUse:3460,
+        rec:{rice:350,dal:30,oil:8.19,salt:7,kondai:8,pasi:6}, use:{rice:354.7,dal:34.770,oil:10.641,salt:6.7393,kondai:7.14,pasi:3.56},
+        grant:57000, loanRec:9000, expPar:12994.50, expNon:0, expPon:0, expCont:50, loanRepay:48000 },
+      '2026-12': { pDays:11, nDays:7, ponDays:0, p1:1148, p2:791, n1:732, n2:490, pon1:0, pon2:0, kDays:2, kMeals:365, paDays:1, paMeals:172, eggOpen:740, eggRec:2160, eggUse:2900,
+        rec:{rice:350,dal:35,oil:11.83,salt:2,kondai:2,pasi:0}, use:{rice:316.1,dal:29.085,oil:9.483,salt:6.0059,kondai:7.30,pasi:3.44},
+        grant:0, loanRec:0, expPar:11236.00, expNon:0, expPon:0, expCont:50, loanRepay:0 }
+    }
+  };
+
   const DEFAULT_DATA = {
+    '2026-09': {
+      openCash: 0,
+      openBank: 0,
+      days: {
+        15: { g1: 97, g2: 74, type: 'pongal', pasi: false, kondai: false }
+      },
+      vouchers: [
+        { date: '2026-09-01', no: '', type: 'கடன் வரவு', amt: 12000 },
+        { date: '2026-09-15', no: '', type: 'பொங்கல் செலவு', amt: 342 },
+        { date: '2026-09-30', no: '', type: 'காய்கறி', amt: 6427.05 },
+        { date: '2026-09-30', no: '', type: 'மளிகை', amt: 5210.10 },
+        { date: '2026-09-30', no: '', type: 'சில்லறைச் செலவு', amt: 50 }
+      ],
+      stock: {
+        rice1: { open: 0, rec: 350 }, rice2: { open: 0, rec: 0 },
+        dal1: { open: 0, rec: 32 }, dal2: { open: 0, rec: 0 },
+        oil1: { open: 0, rec: 13.65 }, oil2: { open: 0, rec: 0 },
+        salt1: { open: 0, rec: 4 }, salt2: { open: 0, rec: 0 },
+        pasi1: { open: 0, rec: 4 }, pasi2: { open: 0, rec: 0 },
+        kondai1: { open: 0, rec: 4 }, kondai2: { open: 0, rec: 0 }
+      },
+      egg: { open: 545, rec: 3030, use: 2725 }
+    },
     '2026-12': {
       openCash: 5368.50,
       openBank: 11114.00,
       days: {
-        1: { g1: 107, g2: 70, type: 'paruppu', pasi: false, kondai: false },
+        1: { g1: 107, g2: 70, type: 'non', pasi: false, kondai: true },
         2: { g1: 98, g2: 70, type: 'non', pasi: false, kondai: false },
         3: { g1: 102, g2: 74, type: 'paruppu', pasi: false, kondai: false },
         4: { g1: 104, g2: 74, type: 'paruppu', pasi: false, kondai: false },
         7: { g1: 103, g2: 66, type: 'paruppu', pasi: false, kondai: false },
-        8: { g1: 99, g2: 68, type: 'non', pasi: false, kondai: false },
-        9: { g1: 108, g2: 67, type: 'paruppu', pasi: false, kondai: false },
-        10: { g1: 104, g2: 68, type: 'paruppu', pasi: false, kondai: false },
+        8: { g1: 99, g2: 68, type: 'paruppu', pasi: false, kondai: false },
+        9: { g1: 108, g2: 67, type: 'non', pasi: false, kondai: false },
+        10: { g1: 104, g2: 68, type: 'non', pasi: true, kondai: false },
         11: { g1: 105, g2: 66, type: 'paruppu', pasi: false, kondai: false },
         14: { g1: 109, g2: 78, type: 'paruppu', pasi: false, kondai: false },
-        15: { g1: 111, g2: 77, type: 'non', pasi: false, kondai: false },
+        15: { g1: 111, g2: 77, type: 'non', pasi: false, kondai: true },
         16: { g1: 108, g2: 76, type: 'non', pasi: false, kondai: false },
         17: { g1: 110, g2: 77, type: 'paruppu', pasi: false, kondai: false },
         18: { g1: 103, g2: 73, type: 'paruppu', pasi: false, kondai: false },
         19: { g1: 89, g2: 62, type: 'paruppu', pasi: false, kondai: false },
         21: { g1: 112, g2: 76, type: 'paruppu', pasi: false, kondai: false },
-        22: { g1: 112, g2: 77, type: 'non', pasi: false, kondai: false },
-        23: { g1: 96, g2: 62, type: 'paruppu', pasi: false, kondai: false }
+        22: { g1: 112, g2: 77, type: 'paruppu', pasi: false, kondai: false },
+        23: { g1: 96, g2: 62, type: 'non', pasi: false, kondai: false }
       },
       vouchers: [
         { date: '2026-12-01', no: '1', type: 'காய்கறி', amt: 640 },
@@ -449,13 +861,14 @@
         { date: '2026-12-23', no: '15', type: 'சில்லறைச் செலவு', amt: 50 }
       ],
       stock: {
-        rice1: { open: 0, rec: 0 }, rice2: { open: 0, rec: 0 },
-        dal1: { open: 0, rec: 0 }, dal2: { open: 0, rec: 0 },
-        oil1: { open: 0, rec: 0 }, oil2: { open: 0, rec: 0 },
-        salt1: { open: 0, rec: 0 }, salt2: { open: 0, rec: 0 },
-        pasi1: { open: 0, rec: 0 }, pasi2: { open: 0, rec: 0 },
-        kondai1: { open: 0, rec: 0 }, kondai2: { open: 0, rec: 0 }
-      }
+        rice1: { open: 237.220, rec: 200.000 }, rice2: { open: 171.020, rec: 150.000 },
+        dal1: { open: 21.823, rec: 20.000 }, dal2: { open: 15.440, rec: 15.000 },
+        oil1: { open: 7.371, rec: 7.280 }, oil2: { open: 5.969, rec: 4.550 },
+        salt1: { open: 10.1419, rec: 2.0000 }, salt2: { open: 7.6757, rec: 0 },
+        pasi1: { open: 7.820, rec: 0 }, pasi2: { open: 6.360, rec: 0 },
+        kondai1: { open: 8.540, rec: 2.000 }, kondai2: { open: 6.100, rec: 0 }
+      },
+      egg: { open: 740, rec: 2160, use: 2900 }
     },
     '2026-03': {
       openCash: 15230,
@@ -520,7 +933,7 @@
 
   function loadAll() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('noon_meal_75_data_v20');
       allData = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_DATA));
     } catch (e) {
       allData = JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -539,7 +952,8 @@
           oil1: { open: 0, rec: 0 }, oil2: { open: 0, rec: 0 },
           salt1: { open: 0, rec: 0 }, salt2: { open: 0, rec: 0 },
           pasi1: { open: 0, rec: 0 }, pasi2: { open: 0, rec: 0 },
-          kondai1: { open: 0, rec: 0 }, kondai2: { open: 0, rec: 0 }
+          kondai1: { open: 0, rec: 0 }, kondai2: { open: 0, rec: 0 },
+          egg: { open: 0, rec: 0, use: 0 }
         }
       };
     }
@@ -576,14 +990,16 @@
     currentDay = 1;
     ensureMonth(m);
     document.getElementById('vDate').value = m + '-01';
-    document.getElementById('pulseDateInp').value = m + '-01';
+    const _pd = document.getElementById('pulseDateInp'); if (_pd) _pd.value = m + '-01';
     renderAll();
   }
 
   function calcTotals(mObj) {
-    let g1Total = 0, g2Total = 0, workDays = 0, paruppuDays = 0, pongalDays = 0;
+    let g1Total = 0, g2Total = 0, workDays = 0, paruppuDays = 0, nonDays = 0, pongalDays = 0;
+    let p1 = 0, p2 = 0, n1 = 0, n2 = 0, pon1 = 0, pon2 = 0;
     let dal1Par = 0, dal2Par = 0, dal1Pon = 0, dal2Pon = 0;
     let pasi1 = 0, pasi2 = 0, kondai1 = 0, kondai2 = 0;
+    let pasiMeals = 0, kondaiMeals = 0;
     const pasiDates = [], kondaiDates = [];
     Object.keys(mObj.days).sort((a,b)=>a-b).forEach(dStr => {
       const d = mObj.days[dStr];
@@ -591,10 +1007,11 @@
       const g1 = Number(d.g1 || 0), g2 = Number(d.g2 || 0);
       if (g1 + g2 > 0) {
         workDays++; g1Total += g1; g2Total += g2;
-        if (d.type === 'paruppu') { paruppuDays++; dal1Par += g1 * 0.015; dal2Par += g2 * 0.015; }
-        if (d.type === 'pongal') { pongalDays++; dal1Pon += g1 * 0.005; dal2Pon += g2 * 0.005; }
-        if (d.pasi) { pasi1 += g1 * 0.020; pasi2 += g2 * 0.020; pasiDates.push({ day: dStr, g1, g2 }); }
-        if (d.kondai) { kondai1 += g1 * 0.020; kondai2 += g2 * 0.020; kondaiDates.push({ day: dStr, g1, g2 }); }
+        if (d.type === 'paruppu') { paruppuDays++; p1 += g1; p2 += g2; dal1Par += g1 * 0.015; dal2Par += g2 * 0.015; }
+        else if (d.type === 'non') { nonDays++; n1 += g1; n2 += g2; }
+        else if (d.type === 'pongal') { pongalDays++; pon1 += g1; pon2 += g2; dal1Pon += g1 * 0.005; dal2Pon += g2 * 0.005; }
+        if (d.pasi) { pasi1 += g1 * 0.020; pasi2 += g2 * 0.020; pasiMeals += (g1+g2); pasiDates.push({ day: dStr, g1, g2 }); }
+        if (d.kondai) { kondai1 += g1 * 0.020; kondai2 += g2 * 0.020; kondaiMeals += (g1+g2); kondaiDates.push({ day: dStr, g1, g2 }); }
       }
     });
     let totalExp = 0, totalGrant = 0, totalLoan = 0;
@@ -609,20 +1026,177 @@
     let curCash = Number(mObj.openCash || 0), curBank = Number(mObj.openBank || 0);
     mObj.vouchers.forEach(v => {
       const a = Number(v.amt || 0);
-      if (v.type === 'அரசு மானிய வரவு') {
-        const half = curCash;
-        curCash += a; curBank -= a;
-      } else if (v.type === 'கடன் வரவு') { curCash += a; }
+      if (v.type === 'அரசு மானிய வரவு') { curCash += a; curBank -= a; }
+      else if (v.type === 'கடன் வரவு') { curCash += a; }
       else { curCash -= a; }
     });
     return {
       g1Total, g2Total, totalMeals: g1Total + g2Total,
-      workDays, paruppuDays, pongalDays,
+      workDays, paruppuDays, nonDays, pongalDays,
+      p1, p2, n1, n2, pon1, pon2,
       dal1Par, dal2Par, dal1Pon, dal2Pon,
-      pasi1, pasi2, kondai1, kondai2, pasiDates, kondaiDates,
+      pasi1, pasi2, kondai1, kondai2, pasiMeals, kondaiMeals, pasiDates, kondaiDates,
       totalExp, totalGrant, totalLoan, catExp,
       openTotal, closeCash: curCash, closeBank: curBank, closeTotal: curCash + curBank
     };
+  }
+
+  function renderAuditReport() {
+    let s1Html = '', s2Html = '', s3Html = '', s6Html = '';
+    let totP=0, totN=0, totPon=0, totP1=0, totP2=0, totN1=0, totN2=0, totPon1=0, totPon2=0, totAll=0;
+    let totKD=0, totKM=0, totPaD=0, totPaM=0, totEggRec=0, totEggUse=0;
+    let rTot={rice:0,dal:0,oil:0,salt:0,kondai:0,pasi:0};
+    let uTot={rice:0,dal:0,oil:0,salt:0,kondai:0,pasi:0};
+    let fTot={grant:0,loan:0,par:0,non:0,pon:0,cont:0,repay:0,exp:0};
+
+    AUDIT_MONTHS.forEach(am => {
+      const live = allData[am.key];
+      const base = AUDIT_BASE.months[am.key];
+      let row = {
+        pDays:0, nDays:0, ponDays:0, p1:0, p2:0, n1:0, n2:0, pon1:0, pon2:0,
+        kDays:0, kMeals:0, paDays:0, paMeals:0, eggOpen:0, eggRec:0, eggUse:0,
+        rec:{rice:0,dal:0,oil:0,salt:0,kondai:0,pasi:0},
+        use:{rice:0,dal:0,oil:0,salt:0,kondai:0,pasi:0},
+        grant:0, loanRec:0, expPar:0, expNon:0, expPon:0, expCont:0, loanRepay:0
+      };
+
+      const liveActiveDays = live ? Object.values(live.days || {}).filter(d => d && d.type !== 'holiday' && (Number(d.g1 || 0) + Number(d.g2 || 0)) > 0).length : 0;
+      if (live && liveActiveDays >= 5) {
+        // Live data entered in App automatically updates the Audit Report!
+        const t = calcTotals(live);
+        row.pDays = t.paruppuDays; row.nDays = t.nonDays; row.ponDays = t.pongalDays;
+        row.p1 = t.p1; row.p2 = t.p2; row.n1 = t.n1; row.n2 = t.n2; row.pon1 = t.pon1; row.pon2 = t.pon2;
+        row.kDays = t.kondaiDates.length; row.kMeals = t.kondaiMeals;
+        row.paDays = t.pasiDates.length; row.paMeals = t.pasiMeals;
+        row.use.rice = (t.g1Total + t.g2Total) * 0.100;
+        row.use.dal = t.dal1Par + t.dal2Par + t.dal1Pon + t.dal2Pon;
+        row.use.oil = (t.g1Total + t.g2Total) * 0.003;
+        row.use.salt = (t.g1Total + t.g2Total) * 0.0019;
+        row.use.kondai = t.kondai1 + t.kondai2;
+        row.use.pasi = t.pasi1 + t.pasi2;
+        if (live.stock) {
+          row.rec.rice = Number(live.stock.rice1.rec||0) + Number(live.stock.rice2.rec||0);
+          row.rec.dal = Number(live.stock.dal1.rec||0) + Number(live.stock.dal2.rec||0);
+          row.rec.oil = Number(live.stock.oil1.rec||0) + Number(live.stock.oil2.rec||0);
+          row.rec.salt = Number(live.stock.salt1.rec||0) + Number(live.stock.salt2.rec||0);
+          row.rec.kondai = Number(live.stock.kondai1.rec||0) + Number(live.stock.kondai2.rec||0);
+          row.rec.pasi = Number(live.stock.pasi1.rec||0) + Number(live.stock.pasi2.rec||0);
+        }
+        if (live.egg) {
+          row.eggOpen = Number(live.egg.open || 0);
+          row.eggRec = Number(live.egg.rec || 0);
+          row.eggUse = Number(live.egg.use || 0);
+        }
+        row.grant = t.totalGrant; row.loanRec = t.totalLoan;
+        row.expPar = t.totalExp - Number(t.catExp['சில்லறைச் செலவு']||0) - Number(t.catExp['பொங்கல் செலவு']||0) - Number(t.catExp['கடன் திருப்பம்']||0);
+        row.expPon = Number(t.catExp['பொங்கல் செலவு']||0);
+        row.expCont = Number(t.catExp['சில்லறைச் செலவு']||0);
+        row.loanRepay = Number(t.catExp['கடன் திருப்பம்']||0);
+      } else if (base) {
+        row = base;
+      }
+
+      const mDays = row.pDays + row.nDays + row.ponDays;
+      const mMeals = row.p1 + row.p2 + row.n1 + row.n2 + row.pon1 + row.pon2;
+      totP += row.pDays; totN += row.nDays; totPon += row.ponDays;
+      totP1 += row.p1; totP2 += row.p2; totN1 += row.n1; totN2 += row.n2; totPon1 += row.pon1; totPon2 += row.pon2;
+      totAll += mMeals;
+
+      s1Html += `<tr>
+        <td><b>${am.label}</b></td>
+        <td>${row.pDays||''}</td><td>${row.nDays||''}</td><td>${row.ponDays||''}</td><td><b>${mDays}</b></td>
+        <td>${row.p1||''}</td><td>${row.p2||''}</td>
+        <td>${row.n1||''}</td><td>${row.n2||''}</td>
+        <td>${row.pon1||''}</td><td>${row.pon2||''}</td>
+        <td><b>${mMeals}</b></td>
+      </tr>`;
+
+      totKD += row.kDays; totKM += row.kMeals; totPaD += row.paDays; totPaM += row.paMeals;
+      totEggRec += row.eggRec; totEggUse += row.eggUse;
+      const eggClose = (row.eggOpen + row.eggRec - row.eggUse);
+      s2Html += `<tr>
+        <td><b>${am.label}</b></td>
+        <td>${row.kDays||''}</td><td>${row.kMeals||''}</td>
+        <td>${row.paDays||''}</td><td>${row.paMeals||''}</td>
+        <td>${row.eggOpen||''}</td><td>${row.eggRec||''}</td><td>${row.eggUse||''}</td><td>${(row.eggOpen||row.eggRec||row.eggUse)?eggClose:''}</td>
+      </tr>`;
+
+      ['rice','dal','oil','salt','kondai','pasi'].forEach(k => { rTot[k] += Number(row.rec[k]||0); uTot[k] += Number(row.use[k]||0); });
+      s3Html += `<tr>
+        <td><b>${am.label}</b></td>
+        <td>${row.rec.rice?fmt3(row.rec.rice):''}</td><td>${row.use.rice?fmt3(row.use.rice):''}</td>
+        <td>${row.rec.dal?fmt3(row.rec.dal):''}</td><td>${row.use.dal?fmt3(row.use.dal):''}</td>
+        <td>${row.rec.oil?fmt3(row.rec.oil):''}</td><td>${row.use.oil?fmt3(row.use.oil):''}</td>
+        <td>${row.rec.salt?row.rec.salt.toFixed(4):''}</td><td>${row.use.salt?row.use.salt.toFixed(4):''}</td>
+        <td>${row.rec.kondai?fmt3(row.rec.kondai):''}</td><td>${row.use.kondai?fmt3(row.use.kondai):''}</td>
+        <td>${row.rec.pasi?fmt3(row.rec.pasi):''}</td><td>${row.use.pasi?fmt3(row.use.pasi):''}</td>
+      </tr>`;
+
+      const mGrantTot = row.grant + row.loanRec;
+      const mExpTot = row.expPar + row.expNon + row.expPon + row.expCont + row.loanRepay;
+      fTot.grant += row.grant; fTot.loan += row.loanRec;
+      fTot.par += row.expPar; fTot.non += row.expNon; fTot.pon += row.expPon; fTot.cont += row.expCont; fTot.repay += row.loanRepay; fTot.exp += mExpTot;
+      s6Html += `<tr>
+        <td><b>${am.label}</b></td>
+        <td>${row.grant?fmt(row.grant):''}</td><td>${row.loanRec?fmt(row.loanRec):''}</td><td><b>${fmt(mGrantTot)}</b></td>
+        <td>${row.expPar?fmt(row.expPar):''}</td><td>${row.expNon?fmt(row.expNon):''}</td>
+        <td>${row.expPon?fmt(row.expPon):''}</td><td>${row.expCont?fmt(row.expCont):''}</td>
+        <td>${row.loanRepay?fmt(row.loanRepay):''}</td><td><b>${fmt(mExpTot)}</b></td>
+      </tr>`;
+    });
+
+    s1Html += `<tr>
+      <td><b>மொத்தம்</b></td><td><b>${totP}</b></td><td><b>${totN}</b></td><td><b>${totPon}</b></td><td><b>${totP+totN+totPon}</b></td>
+      <td><b>${totP1}</b></td><td><b>${totP2}</b></td><td><b>${totN1}</b></td><td><b>${totN2}</b></td>
+      <td><b>${totPon1}</b></td><td><b>${totPon2}</b></td><td><b>${totAll}</b></td>
+    </tr>`;
+    document.getElementById('auditS1Body').innerHTML = s1Html;
+
+    s2Html += `<tr>
+      <td><b>மொத்தம்</b></td><td><b>${totKD}</b></td><td><b>${totKM}</b></td>
+      <td><b>${totPaD}</b></td><td><b>${totPaM}</b></td>
+      <td>-</td><td><b>${totEggRec}</b></td><td><b>${totEggUse}</b></td><td><b>${AUDIT_BASE.openStock.egg + totEggRec - totEggUse}</b></td>
+    </tr>`;
+    document.getElementById('auditS2Body').innerHTML = s2Html;
+
+    s3Html += `<tr>
+      <td><b>மொத்தம்</b></td>
+      <td><b>${fmt3(rTot.rice)}</b></td><td><b>${fmt3(uTot.rice)}</b></td>
+      <td><b>${fmt3(rTot.dal)}</b></td><td><b>${fmt3(uTot.dal)}</b></td>
+      <td><b>${fmt3(rTot.oil)}</b></td><td><b>${fmt3(uTot.oil)}</b></td>
+      <td><b>${rTot.salt.toFixed(4)}</b></td><td><b>${uTot.salt.toFixed(4)}</b></td>
+      <td><b>${fmt3(rTot.kondai)}</b></td><td><b>${fmt3(uTot.kondai)}</b></td>
+      <td><b>${fmt3(rTot.pasi)}</b></td><td><b>${fmt3(uTot.pasi)}</b></td>
+    </tr>`;
+    document.getElementById('auditS3Body').innerHTML = s3Html;
+
+    const ob = AUDIT_BASE.openStock;
+    const eggTot = ob.egg + totEggRec;
+    document.getElementById('auditS4Body').innerHTML = `
+      <tr><td class="text-left">ஆரம்ப இருப்பு</td><td>${fmt3(ob.rice)}</td><td>${fmt3(ob.dal)}</td><td>${fmt3(ob.oil)}</td><td>${ob.salt.toFixed(4)}</td><td>${fmt3(ob.kondai)}</td><td>${fmt3(ob.pasi)}</td><td>${ob.egg}</td></tr>
+      <tr><td class="text-left">த.நா.நு.பொ.வா.கழக வரவு</td><td>${fmt3(rTot.rice)}</td><td>${fmt3(rTot.dal)}</td><td>${fmt3(rTot.oil)}</td><td>${rTot.salt.toFixed(4)}</td><td>${fmt3(rTot.kondai)}</td><td>${fmt3(rTot.pasi)}</td><td>${totEggRec}</td></tr>
+      <tr><td class="text-left"><b>மொத்தம்</b></td><td><b>${fmt3(ob.rice+rTot.rice)}</b></td><td><b>${fmt3(ob.dal+rTot.dal)}</b></td><td><b>${fmt3(ob.oil+rTot.oil)}</b></td><td><b>${(ob.salt+rTot.salt).toFixed(4)}</b></td><td><b>${fmt3(ob.kondai+rTot.kondai)}</b></td><td><b>${fmt3(ob.pasi+rTot.pasi)}</b></td><td><b>${eggTot}</b></td></tr>
+      <tr><td class="text-left">உணவு செலவு</td><td>${fmt3(uTot.rice)}</td><td>${fmt3(uTot.dal)}</td><td>${fmt3(uTot.oil)}</td><td>${uTot.salt.toFixed(4)}</td><td>${fmt3(uTot.kondai)}</td><td>${fmt3(uTot.pasi)}</td><td>${totEggUse}</td></tr>
+      <tr><td class="text-left"><b>இறுதி இருப்பு</b></td><td><b>${fmt3(ob.rice+rTot.rice-uTot.rice)}</b></td><td><b>${fmt3(ob.dal+rTot.dal-uTot.dal)}</b></td><td><b>${fmt3(ob.oil+rTot.oil-uTot.oil)}</b></td><td><b>${(ob.salt+rTot.salt-uTot.salt).toFixed(4)}</b></td><td><b>${fmt3(ob.kondai+rTot.kondai-uTot.kondai)}</b></td><td><b>${fmt3(ob.pasi+rTot.pasi-uTot.pasi)}</b></td><td><b>${eggTot-totEggUse}</b></td></tr>
+    `;
+
+    s6Html += `<tr>
+      <td><b>மொத்தம்</b></td><td><b>${fmt(fTot.grant)}</b></td><td><b>${fmt(fTot.loan)}</b></td><td><b>${fmt(fTot.grant+fTot.loan)}</b></td>
+      <td><b>${fmt(fTot.par)}</b></td><td><b>${fmt(fTot.non)}</b></td><td><b>${fmt(fTot.pon)}</b></td><td><b>${fmt(fTot.cont)}</b></td><td><b>${fmt(fTot.repay)}</b></td><td><b>${fmt(fTot.exp)}</b></td>
+    </tr>`;
+    document.getElementById('auditS6Body').innerHTML = s6Html;
+
+    const totalOpenCashBank = AUDIT_BASE.openCash + AUDIT_BASE.openBank;
+    const totalReceipt = fTot.grant + fTot.loan;
+    document.getElementById('auditS7Summary').innerHTML = `
+      <table>
+        <tr><th colspan="4">2026-27 தணிக்கை ரொக்கச் சுருக்கம் (பக்கம் 7)</th></tr>
+        <tr><td class="text-left">ஆரம்ப கையிருப்பு</td><td class="text-right">₹${fmt(AUDIT_BASE.openCash)}</td><td class="text-left">மொத்த செலவு</td><td class="text-right">₹${fmt(fTot.exp)}</td></tr>
+        <tr><td class="text-left">ஆரம்ப வங்கி இருப்பு</td><td class="text-right">₹${fmt(AUDIT_BASE.openBank)}</td><td class="text-left">கணக்கு இறுதி கையிருப்பு (வங்கி உட்பட)</td><td class="text-right">₹${fmt(totalOpenCashBank + totalReceipt - fTot.exp)}</td></tr>
+        <tr><td class="text-left">மொத்த வரவு</td><td class="text-right">₹${fmt(totalReceipt)}</td><td class="text-left">கடன் வரவு (நிலுவை)</td><td class="text-right">₹${fmt(fTot.loan - fTot.repay)}</td></tr>
+        <tr><td class="text-left"><b>மொத்தம்</b></td><td class="text-right"><b>₹${fmt(totalOpenCashBank + totalReceipt)}</b></td><td class="text-left"><b>மொத்தம்</b></td><td class="text-right"><b>₹${fmt(totalOpenCashBank + totalReceipt)}</b></td></tr>
+      </table>
+    `;
   }
 
   function renderAll() {
@@ -655,10 +1229,21 @@
     document.getElementById('btnPulseKondai').classList.toggle('on-brown', !!dObj.kondai);
 
     // Stock
+    // Egg
+    if (!m.egg) m.egg = { open: 0, rec: 0, use: 0 };
+    const eOpen = Number(m.egg.open || 0), eRec = Number(m.egg.rec || 0), eUse = Number(m.egg.use || 0);
+    document.getElementById('inpEggOpen').value = m.egg.open || '';
+    document.getElementById('inpEggRec').value = m.egg.rec || '';
+    document.getElementById('inpEggUse').value = m.egg.use || '';
+    const eClose = eOpen + eRec - eUse;
+    const eDisp = document.getElementById('eggCloseDisp');
+    eDisp.textContent = eClose;
+    eDisp.style.color = eClose < 0 ? '#b91c1c' : '#166534';
+
     const pasiEl = document.getElementById('pasiChips');
-    pasiEl.innerHTML = t.pasiDates.length ? t.pasiDates.map(x => `<span class="chip">${x.day}/${mm} (${x.g1}+${x.g2}) <button onclick="rmPulse(${x.day},'pasi')">×</button></span>`).join('') : '<span style="font-size:11px;color:#94a3b8;">தேதி இல்லை</span>';
+    if (pasiEl) pasiEl.innerHTML = t.pasiDates.length ? t.pasiDates.map(x => `<span class="chip">${x.day}/${mm} (${x.g1}+${x.g2}) <button onclick="rmPulse(${x.day},'pasi')">×</button></span>`).join('') : '<span style="font-size:11px;color:#94a3b8;">தேதி இல்லை</span>';
     const konEl = document.getElementById('kondaiChips');
-    konEl.innerHTML = t.kondaiDates.length ? t.kondaiDates.map(x => `<span class="chip">${x.day}/${mm} (${x.g1}+${x.g2}) <button onclick="rmPulse(${x.day},'kondai')">×</button></span>`).join('') : '<span style="font-size:11px;color:#94a3b8;">தேதி இல்லை</span>';
+    if (konEl) konEl.innerHTML = t.kondaiDates.length ? t.kondaiDates.map(x => `<span class="chip">${x.day}/${mm} (${x.g1}+${x.g2}) <button onclick="rmPulse(${x.day},'kondai')">×</button></span>`).join('') : '<span style="font-size:11px;color:#94a3b8;">தேதி இல்லை</span>';
 
     const items = [
       { k: 'rice1', name: 'அரிசி (1-5)', used: t.g1Total * 0.100 },
@@ -706,7 +1291,7 @@
       </div>
     `).join('') : '<div style="font-size:12px;color:#94a3b8;">வவுச்சர்கள் இல்லை</div>';
 
-    // Reports
+    // Monthly Forms 1 & 2
     document.getElementById('f1Title').textContent = `${monthLabel(currentMonth)} மாத ரொக்கப் புத்தகம்`;
     let rCash = Number(m.openCash || 0), rBank = Number(m.openBank || 0);
     let f1Rows = `<tr><td>1.${mm}.${yy.slice(2)}</td><td>-</td><td class="text-left"><b>ஆரம்ப இருப்பு</b></td><td>-</td><td class="text-right">${fmt(rCash)}</td><td class="text-right">${fmt(rBank)}</td></tr>`;
@@ -754,6 +1339,37 @@
     }
     document.getElementById('f2Body').innerHTML = f2Rows;
     document.getElementById('f2Note').textContent = t.pongalDays > 0 ? `குறிப்பு: பொங்கல் உணவு நாட்கள் = ${t.pongalDays} (பருப்பு: 0.005 கி.கி/மாணவர்)` : '';
+
+    // Auto-fill PM POSHAN (MDCF) A4 Form from live month data
+    const mdcfM = document.getElementById('mdcfMonth');
+    if (mdcfM) {
+      const engMonths = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      mdcfM.textContent = engMonths[Number(mm)-1] + ' ' + yy;
+      document.getElementById('mdcfSchDays1').textContent = t.workDays;
+      document.getElementById('mdcfSchDays2').textContent = t.workDays;
+      document.getElementById('mdcfMealDays1').textContent = t.workDays;
+      document.getElementById('mdcfMealDays2').textContent = t.workDays;
+      document.getElementById('mdcfMeals1').textContent = t.g1Total;
+      document.getElementById('mdcfMeals2').textContent = t.g2Total;
+
+      // Auto-fill Rice (Food Grains)
+      const r1 = m.stock.rice1 || { open: 0, rec: 0 };
+      const r2 = m.stock.rice2 || { open: 0, rec: 0 };
+      const r1Use = t.g1Total * 0.100;
+      const r2Use = t.g2Total * 0.100;
+      document.getElementById('mdcfR1Open').textContent = fmt3(r1.open);
+      document.getElementById('mdcfR1Rec').textContent = fmt3(r1.rec);
+      document.getElementById('mdcfR1Use').textContent = fmt3(r1Use);
+      document.getElementById('mdcfR1Close').textContent = fmt3(Number(r1.open) + Number(r1.rec) - r1Use);
+
+      document.getElementById('mdcfR2Open').textContent = fmt3(r2.open);
+      document.getElementById('mdcfR2Rec').textContent = fmt3(r2.rec);
+      document.getElementById('mdcfR2Use').textContent = fmt3(r2Use);
+      document.getElementById('mdcfR2Close').textContent = fmt3(Number(r2.open) + Number(r2.rec) - r2Use);
+    }
+
+    // Always keep Audit Report synced with live Daily Entry!
+    renderAuditReport();
   }
 
   function moveDay(delta) {
@@ -779,7 +1395,7 @@
     m.days[currentDay].g1 = Number(document.getElementById('inpG1').value || 0);
     m.days[currentDay].g2 = Number(document.getElementById('inpG2').value || 0);
     saveAll();
-    if (next) { moveDay(1); toast('சேமிக்கப்பட்டது!'); }
+    if (next) { moveDay(1); toast('சேமிக்கப்பட்டது! (தணிக்கையும் புதுப்பிக்கப்பட்டது)'); }
     else { renderAll(); }
   }
   function addPulseDate() {
@@ -822,21 +1438,67 @@
     ensureMonth(currentMonth).vouchers.splice(idx, 1);
     saveAll(); renderAll();
   }
+  function saveEgg() {
+    const m = ensureMonth(currentMonth);
+    m.egg = {
+      open: Number(document.getElementById('inpEggOpen').value || 0),
+      rec: Number(document.getElementById('inpEggRec').value || 0),
+      use: Number(document.getElementById('inpEggUse').value || 0)
+    };
+    saveAll(); renderAll();
+  }
   function carryForward() {
     const [y, mo] = currentMonth.split('-').map(Number);
     const prevDate = new Date(y, mo - 2, 1);
     const prevKey = `${prevDate.getFullYear()}-${String(prevDate.getMonth()+1).padStart(2,'0')}`;
     if (!allData[prevKey]) { toast('முந்தைய மாதத் தரவு இல்லை'); return; }
-    const pt = calcTotals(allData[prevKey]);
+    const pm = allData[prevKey];
+    const pt = calcTotals(pm);
     const m = ensureMonth(currentMonth);
+
+    // 1. Cash & Bank closing balance -> opening balance
     m.openCash = Number(pt.closeCash.toFixed(2));
     m.openBank = Number(pt.closeBank.toFixed(2));
-    saveAll(); renderAll(); toast(`${monthLabel(prevKey)} இறுதி இருப்பு மாற்றப்பட்டது!`);
+
+    // 2. Egg closing balance -> opening balance
+    if (!m.egg) m.egg = { open: 0, rec: 0, use: 0 };
+    const pEgg = pm.egg || { open: 0, rec: 0, use: 0 };
+    m.egg.open = Number(pEgg.open || 0) + Number(pEgg.rec || 0) - Number(pEgg.use || 0);
+
+    // 3. All 12 Food Stock closing balances -> opening balances
+    const usageMap = {
+      rice1: pt.g1Total * 0.100,
+      rice2: pt.g2Total * 0.100,
+      dal1: pt.dal1Par + pt.dal1Pon,
+      dal2: pt.dal2Par + pt.dal2Pon,
+      oil1: pt.g1Total * 0.003,
+      oil2: pt.g2Total * 0.003,
+      salt1: pt.g1Total * 0.0019,
+      salt2: pt.g2Total * 0.0019,
+      pasi1: pt.pasi1,
+      pasi2: pt.pasi2,
+      kondai1: pt.kondai1,
+      kondai2: pt.kondai2
+    };
+    if (!m.stock) m.stock = {};
+    Object.keys(usageMap).forEach(k => {
+      const ps = (pm.stock && pm.stock[k]) || { open: 0, rec: 0 };
+      const closeBal = Number(ps.open || 0) + Number(ps.rec || 0) - usageMap[k];
+      if (!m.stock[k]) m.stock[k] = { open: 0, rec: 0 };
+      m.stock[k].open = Number(closeBal.toFixed(4));
+    });
+
+    saveAll();
+    renderAll();
+    toast(`${monthLabel(prevKey)} ரொக்கம், வங்கி, முட்டை & பொருள் இருப்புகள் அனைத்தும் மாற்றப்பட்டன!`);
   }
   function printForm(mode) {
-    document.body.classList.remove('print-only-f1','print-only-f2');
+    document.body.classList.remove('print-only-f1','print-only-f2','print-only-both','print-only-audit','print-only-mdcf');
     if (mode === 'f1') document.body.classList.add('print-only-f1');
     if (mode === 'f2') document.body.classList.add('print-only-f2');
+    if (mode === 'both') document.body.classList.add('print-only-both');
+    if (mode === 'audit') document.body.classList.add('print-only-audit');
+    if (mode === 'mdcf') document.body.classList.add('print-only-mdcf');
     window.print();
   }
   function exportCSV() {
@@ -853,9 +1515,31 @@
     a.click();
   }
 
+  function exportAuditExcel() {
+    if (typeof XLSX === 'undefined') {
+      toast('இணைய இணைப்பு தேவை (Excel நூலகம் ஏற்றப்படவில்லை)');
+      return;
+    }
+    const wb = XLSX.utils.book_new();
+    const s1 = document.querySelector('#audit-s1 table');
+    const s2 = document.querySelector('#audit-s2 table');
+    const s3Tables = document.querySelectorAll('#audit-s3 table');
+    const s6Tables = document.querySelectorAll('#audit-s6 table');
+
+    if (s1) XLSX.utils.book_append_sheet(wb, XLSX.utils.table_to_sheet(s1), 'மாணவர்கள்_பக்கம்1');
+    if (s2) XLSX.utils.book_append_sheet(wb, XLSX.utils.table_to_sheet(s2), 'துணைஉணவு_முட்டை');
+    if (s3Tables[0]) XLSX.utils.book_append_sheet(wb, XLSX.utils.table_to_sheet(s3Tables[0]), 'பொருள்_வரவுசெலவு');
+    if (s3Tables[1]) XLSX.utils.book_append_sheet(wb, XLSX.utils.table_to_sheet(s3Tables[1]), 'பொருள்_சுருக்கம்');
+    if (s6Tables[0]) XLSX.utils.book_append_sheet(wb, XLSX.utils.table_to_sheet(s6Tables[0]), 'செலவு_விவரம்');
+    if (s6Tables[1]) XLSX.utils.book_append_sheet(wb, XLSX.utils.table_to_sheet(s6Tables[1]), 'ரொக்க_சுருக்கம்');
+
+    XLSX.writeFile(wb, 'noon_meal_75_audit_2026_27.xlsx');
+    toast('Excel (.xlsx) பதிவிறக்கம் தொடங்கப்பட்டது!');
+  }
+
   loadAll();
   document.getElementById('vDate').value = currentMonth + '-01';
-  document.getElementById('pulseDateInp').value = currentMonth + '-01';
+  const _pdInit = document.getElementById('pulseDateInp'); if (_pdInit) _pdInit.value = currentMonth + '-01';
   renderAll();
 
   if ('serviceWorker' in navigator) {
